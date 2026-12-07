@@ -151,3 +151,8 @@
 
 /* centred headings must be allowed to wrap on narrow screens */
 .clean-head,.reels-head{max-width:100%}
+
+/* wide screens: keep the bag tab attached to the right edge of the window */
+@media (min-width:1440px){
+  .bag-tab{left:auto;right:calc(-38px - (100vw - 1440px) / 2)}
+}
