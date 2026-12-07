@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
+<div class="progress" aria-hidden="true"></div>
 
 <!-- ============ 00 ANNOUNCEMENT ============ -->
 <div class="announce" role="region" aria-label="Announcements">
@@ -77,11 +78,11 @@
 </div></section>
 
 <!-- ============ 02b THE PENCIL ============ -->
-<section class="pencil-sec" id="the-pencil"><div class="wrap" style="height:100%">
+<section class="pencil-sec" id="the-pencil" aria-roledescription="carousel" aria-label="Pencil flavours"><div class="wrap" style="height:100%">
   <div class="p-left">
-    <div class="kicker rv">Meet our best-seller</div>
-    <h2 class="rv" style="transition-delay:.08s">The Pencil</h2>
-    <div class="p-sub anton rv" style="transition-delay:.16s">Strawberry · lip gloss pencil</div>
+    <div class="kicker rv" data-s="kicker">Meet our best-seller</div>
+    <h2 class="rv" style="transition-delay:.08s" data-s="name">The Pencil</h2>
+    <div class="p-sub anton rv" style="transition-delay:.16s" data-s="sub">Strawberry · lip gloss pencil</div>
   </div>
   <div class="p-inside">
     <div class="kicker rv">What's inside</div>
@@ -90,33 +91,36 @@
   <div class="stage" id="stage">
     <svg class="ring" viewBox="0 0 392 552" preserveAspectRatio="none"><rect x=".75" y=".75" width="390.5" height="550.5" rx="64" ry="64" vector-effect="non-scaling-stroke"/></svg>
     <div class="card" id="card">
+      <span class="card-wave2" aria-hidden="true"></span>
       <img class="card-pencil" src="assets/img/pencil.png" alt="The Pencil, strawberry lip gloss">
+      <img class="card-pencil card-alt" src="assets/img/prod-watermelon.png" alt="The Pencil, Watermelon Shimmer lip gloss">
       <div class="burst" id="burst"></div>
     </div>
   </div>
   <div class="pager">
-    <div class="count">1 / 4</div>
+    <div class="count" data-s="count" aria-live="polite">1 / 4</div>
     <div class="row">
-      <button aria-label="Previous product"><svg viewBox="0 0 46 52" width="46" height="52"><path d="M40 6.5c0-2.4-2.6-3.9-4.7-2.7L5.2 22.3c-2.1 1.3-2.1 4.3 0 5.6l30.1 18.4c2.1 1.3 4.7-.2 4.7-2.7z" fill="none" stroke="#170038" stroke-width="3" stroke-linejoin="round"/></svg></button>
-      <span class="name anton">The Pencil</span>
-      <button aria-label="Next product"><svg viewBox="0 0 46 52" width="46" height="52"><path d="M6 6.5c0-2.4 2.6-3.9 4.7-2.7l30.1 18.5c2.1 1.3 2.1 4.3 0 5.6L10.7 46.3C8.6 47.6 6 46.1 6 43.6z" fill="none" stroke="#170038" stroke-width="3" stroke-linejoin="round"/></svg></button>
+      <button aria-label="Previous flavour" data-slide="-1"><svg viewBox="0 0 46 52" width="46" height="52"><path d="M40 6.5c0-2.4-2.6-3.9-4.7-2.7L5.2 22.3c-2.1 1.3-2.1 4.3 0 5.6l30.1 18.4c2.1 1.3 4.7-.2 4.7-2.7z" fill="none" stroke="#170038" stroke-width="3" stroke-linejoin="round"/></svg></button>
+      <span class="name anton" data-s="pname">The Pencil</span>
+      <button aria-label="Next flavour" data-slide="1"><svg viewBox="0 0 46 52" width="46" height="52"><path d="M6 6.5c0-2.4 2.6-3.9 4.7-2.7l30.1 18.5c2.1 1.3 2.1 4.3 0 5.6L10.7 46.3C8.6 47.6 6 46.1 6 43.6z" fill="none" stroke="#170038" stroke-width="3" stroke-linejoin="round"/></svg></button>
     </div>
   </div>
   <div class="p-right">
-    <div class="kicker rv">A fun take on clean makeup</div>
-    <p class="body rv" style="transition-delay:.08s">It looks just like the pencil in your backpack, but it’s a glassy strawberry lip gloss. Made with over 70% organic ingredients, coconut and castor oils, a touch of vitamin E and a hint of stevia. Swipe it on in class, then tuck it in the Charm.</p>
+    <div class="kicker rv" data-s="rkicker">A fun take on clean makeup</div>
+    <p class="body rv" style="transition-delay:.08s" data-s="body">It looks just like the pencil in your backpack, but it’s a glassy strawberry lip gloss. Made with over 70% organic ingredients, coconut and castor oils, a touch of vitamin E and a hint of stevia. Swipe it on in class, then tuck it in the Charm.</p>
     <div class="specs rv" style="transition-delay:.16s">
       <div class="spec"><small>Organic</small><b class="anton">Over 70%</b></div>
-      <div class="spec"><small>Flavour</small><b class="anton">Strawberry</b></div>
-      <div class="spec"><small>Finish</small><b class="anton">Glassy shine</b></div>
+      <div class="spec"><small>Flavour</small><b class="anton" data-s="flavour">Strawberry</b></div>
+      <div class="spec"><small>Finish</small><b class="anton" data-s="finish">Glassy shine</b></div>
       <div class="spec"><small>Lives in</small><b class="anton">The Charm</b></div>
     </div>
     <div class="free rv" style="transition-delay:.2s">Paraben-, phthalate- &amp; microplastic-free</div>
-    <a class="btn btn-pink rv" style="transition-delay:.24s" href="#" data-add>Add to bag — $9.99</a>
+    <a class="btn btn-pink rv" style="transition-delay:.24s" href="#" data-add data-s="btn">Add to bag — $9.99</a>
   </div>
   <svg class="bag-tab" viewBox="0 0 150 170" aria-hidden="true">
-    <path d="M150 0v170L12 98.5c-10-5.8-10-20.2 0-26z" fill="#FF00CF"/>
-    <g fill="none" stroke="#170038" stroke-width="2.6" stroke-linejoin="round"><rect x="46" y="74" width="24" height="24" rx="2"/><path d="M51 74v-5a7 7 0 0 1 14 0v5M53 86h10"/></g>
+    <path class="bt-bg" d="M150 0v170L12 98.5c-10-5.8-10-20.2 0-26z"/>
+    <image class="bt-pixel" href="assets/icons/bag-pixel.svg" x="61" y="68" width="34" height="34"/>
+    <g class="bt-line" fill="none" stroke="#170038" stroke-width="2.6" stroke-linejoin="round"><rect x="46" y="74" width="24" height="24" rx="2"/><path d="M51 74v-5a7 7 0 0 1 14 0v5M53 86h10"/></g>
   </svg>
 </div></section>
 
@@ -150,47 +154,67 @@
 </div>
 
 <!-- ============ 04 WORTH THE HYPE ============ -->
-<section class="hype" id="best-sellers"><div class="wrap pad">
+<section class="hype" id="best-sellers"><div class="wrap">
   <div class="sec-head">
-    <div>
-      <h2 class="h-serif h-sec rv">Worth the hype</h2>
+    <div class="h-title">
+      <h2 class="h-serif rv" data-split>Worth the hype</h2>
       <p class="sub rv">Our best sellers, in the order you buy them.</p>
     </div>
-    <a class="btn btn-ghost rv" href="#">Shop all</a>
+    <div class="rail-nav rv">
+      <a class="shop-all" href="#">Shop all</a>
+      <button class="rail-btn prev" aria-label="Previous best seller" data-rail="-1"><img src="assets/icons/rail-prev.svg" alt=""></button>
+      <button class="rail-btn next" aria-label="Next best seller" data-rail="1"><img src="assets/icons/rail-next.svg" alt=""></button>
+    </div>
   </div>
-  <div class="cards">
-    <article class="p-card rv">
-      <div class="tile">
-        <img class="prod float" src="assets/img/prod-pencil.png" alt="The Pencil in Strawberry">
-        <div class="splash-stamp stamp r"><img src="assets/img/splash.png" alt=""><span style="left:50.3%;top:45.8%;width:49px">Best seller</span></div>
+  <div class="h-cards" data-rail-track>
+    <article class="h-card rv" style="transition-delay:0.00s">
+      <div class="h-img">
+        <span class="h-tri t1"><img src="assets/icons/tri-pink.svg" alt=""></span>
+        <img class="prod float" style="animation-delay:-0.0s" src="assets/img/prod-pencil.png" alt="The Pencil in Strawberry">
+        <div class="splash-stamp stamp r"><img src="assets/img/splash.png" alt=""><span style="left:70.39px;top:65.25px;width:49px">Best seller</span></div>
       </div>
-      <div class="info"><b>The Pencil</b><span>Strawberry</span></div>
-      <div class="price-row"><span class="h-serif">$9.99</span><button class="add" aria-label="Add The Pencil to bag" data-add>+</button></div>
+      <b class="h-name">The Pencil</b>
+      <span class="h-sub">Strawberry</span>
+      <div class="h-price"><span>$9.99</span><span class="sw" aria-label="1 flavour"><img src="assets/icons/sw-pencil.svg" alt="" width="18" height="15.88"></span></div>
+      <button class="h-add" data-add>Add to bag</button>
     </article>
-    <article class="p-card rv" style="transition-delay:.08s">
-      <div class="tile pink">
-        <img class="prod float" style="animation-delay:-.4s" src="assets/img/prod-watermelon.png" alt="The Pencil in Watermelon Shimmer">
-        <div class="splash-stamp stamp r" style="animation-delay:-.25s"><img src="assets/img/splash.png" alt=""><span style="left:50.1%;top:49.9%;width:58px">New!</span></div>
+    <article class="h-card rv" style="transition-delay:0.08s">
+      <div class="h-img">
+        <span class="h-tri t2"><img src="assets/icons/tri-pink.svg" alt=""></span>
+        <img class="prod float" style="animation-delay:-0.4s" src="assets/img/prod-watermelon.png" alt="The Pencil in Watermelon Shimmer">
+        <div class="splash-stamp stamp r" style="animation-delay:-.25s"><img src="assets/img/splash-lilac.png" alt=""><span style="left:70.12px;top:70.99px;width:58px">New!</span></div>
       </div>
-      <div class="info"><b>Watermelon Shimmer</b><span>Watermelon · shimmer</span></div>
-      <div class="price-row"><span class="h-serif">$10.99</span><button class="add" aria-label="Add Watermelon Shimmer to bag" data-add>+</button></div>
+      <b class="h-name">Watermelon Shimmer</b>
+      <span class="h-sub">Watermelon · shimmer</span>
+      <div class="h-price"><span>$10.99</span><span class="sw" aria-label="1 flavour"><img src="assets/icons/sw-water.svg" alt="" width="18" height="15.88"></span></div>
+      <button class="h-add" data-add>Add to bag</button>
     </article>
-    <article class="p-card rv" style="transition-delay:.16s">
-      <div class="tile wave"><img class="prod float" style="animation-delay:-.8s" src="assets/img/prod-tins.png" alt="Tiny Tins, three flavours"></div>
-      <div class="info"><b>Tiny Tins</b><span>3 flavours</span></div>
-      <div class="price-row"><span class="h-serif">$12.99</span><button class="add" aria-label="Add Tiny Tins to bag" data-add>+</button></div>
+    <article class="h-card rv" style="transition-delay:0.16s">
+      <div class="h-img">
+        <span class="h-tri t3"><img src="assets/icons/tri-pink.svg" alt=""></span>
+        <img class="prod float" style="animation-delay:-0.8s" src="assets/img/prod-tins.png" alt="Tiny Tins, three flavours">
+      </div>
+      <b class="h-name">Tiny Tins</b>
+      <span class="h-sub">3 flavours</span>
+      <div class="h-price"><span>$12.99</span><span class="sw" aria-label="3 flavours"><img src="assets/icons/sw-tin1.svg" alt="" width="18" height="15.88"><img src="assets/icons/sw-tin2.svg" alt="" width="18" height="15.88"><img src="assets/icons/sw-tin3.svg" alt="" width="18" height="15.88"></span></div>
+      <button class="h-add" data-add>Add to bag</button>
     </article>
-    <article class="p-card rv" style="transition-delay:.24s">
-      <div class="tile"><img class="prod float" style="animation-delay:-1.2s" src="assets/img/prod-charm.png" alt="Pencil Charm clip-on holder"></div>
-      <div class="info"><b>Pencil Charm</b><span>Clip-on holder</span></div>
-      <div class="price-row"><span class="h-serif">$5.49</span><button class="add" aria-label="Add Pencil Charm to bag" data-add>+</button></div>
+    <article class="h-card rv" style="transition-delay:0.24s">
+      <div class="h-img">
+        <span class="h-tri t4"><img src="assets/icons/tri-pink.svg" alt=""></span>
+        <img class="prod float" style="animation-delay:-1.2s" src="assets/img/prod-charm.png" alt="Pencil Charm clip-on holder">
+      </div>
+      <b class="h-name">Pencil Charm</b>
+      <span class="h-sub">Clip-on holder</span>
+      <div class="h-price"><span>$5.49</span><span class="sw" aria-label="1 flavour"><img src="assets/icons/sw-charm.svg" alt="" width="18" height="15.88"></span></div>
+      <button class="h-add" data-add>Add to bag</button>
     </article>
   </div>
 </div></section>
 
 <!-- ============ 03 PICK YOUR PENCIL CASE ============ -->
 <section class="pick"><div class="wrap pad">
-  <h2 class="h-serif h-sec rv">Pick your pencil case</h2>
+  <h2 class="h-serif h-sec rv" data-split>Pick your pencil case</h2>
   <p class="sub rv">Four ways into School Gloss.</p>
   <div class="tri-row">
     <a class="cat rv" href="#"><span class="photo float"><img src="assets/img/cat-pencils.png" alt=""></span><h3>Pencils</h3><span class="cat-count">2 flavours</span></a>
@@ -231,7 +255,7 @@
 <section class="purpose"><div class="wrap pad">
   <div class="left">
     <span class="eyebrow ink rv">What we stand for</span>
-    <h2 class="h-serif rv">Little gloss, big purpose.</h2>
+    <h2 class="h-serif rv" data-split>Little gloss, big purpose.</h2>
     <p class="sub rv">Five promises inside every pencil.</p>
   </div>
   <div class="list">
@@ -248,7 +272,7 @@
   <div class="box-card rv"><img class="float" src="assets/img/triangle-box.png" alt="The School Gloss triangle box: lilac wave pattern, gold-foil band, QR code and 'Clean, Natural, Confident' printed on the side"></div>
   <div class="box-copy">
     <span class="eyebrow lilac rv">The packaging</span>
-    <h2 class="h-serif rv">Every Pencil comes in its own triangle box.</h2>
+    <h2 class="h-serif rv" data-split>Every Pencil comes in its own triangle box.</h2>
     <p class="sub rv">Packaging is part of the gift. Here is everything on it.</p>
     <ol class="num-list">
       <li class="rv"><span class="anton">01</span><div><b>Wave pattern</b><span>Our lilac wave, wrapped all the way round.</span></div></li>
@@ -263,7 +287,7 @@
 <!-- ============ 06 WHY IT'S CLEAN ============ -->
 <section class="clean" id="clean"><div class="wrap pad">
   <div class="clean-head">
-    <h2 class="h-serif h-sec rv">What’s in it, and what never is.</h2>
+    <h2 class="h-serif h-sec rv" data-split>What’s in it, and what never is.</h2>
     <p class="sub rv">We made School Gloss for the parent who reads the back of the box first. Here is the short version.</p>
   </div>
   <div class="two-cards">
@@ -298,7 +322,7 @@
 <section class="about" id="about"><div class="wrap pad">
   <div class="about-copy">
     <span class="eyebrow solid rv">About us</span>
-    <h2 class="h-serif h-sec rv">Born from a mother’s determination.</h2>
+    <h2 class="h-serif h-sec rv" data-split>Born from a mother’s determination.</h2>
     <p class="rv">School Gloss was started by an Atlanta mom of two dancers, with a medical background. Her girls wanted gloss like the big kids. She wanted ingredients she could read out loud. So she made one: over 70% organic, and shaped like the pencil in every backpack.</p>
     <p class="rv">We’d rather be on the shelf of your favourite local boutique than on Amazon, so you’ll find us at markets and small shops around Atlanta.</p>
     <figure class="pull rv"><blockquote>“You sparkle the most when you are you.”</blockquote><figcaption>Printed inside every School Gloss box</figcaption></figure>
@@ -315,7 +339,7 @@
 <section class="reels"><div class="wrap pad">
   <div class="reels-head">
     <span class="eyebrow white rv">The two questions every parent asks</span>
-    <h2 class="h-serif h-sec rv">How does it go on, and how small is it?</h2>
+    <h2 class="h-serif h-sec rv" data-split>How does it go on, and how small is it?</h2>
   </div>
   <div class="reel-row">
     <button class="reel rv" aria-label="Play reel 01: Pick">
@@ -341,7 +365,7 @@
 
 <!-- ============ 11 FAQ ============ -->
 <section class="faq" id="faq"><div class="wrap pad">
-  <h2 class="h-serif h-sec rv">Questions grown-ups ask us.</h2>
+  <h2 class="h-serif h-sec rv" data-split>Questions grown-ups ask us.</h2>
   <div class="accordion" data-accordion>
     <div class="qa open rv">
       <button class="q-top" aria-expanded="true"><span>What if some gets swallowed?</span><span class="tg" aria-hidden="true"><span class="tri"><img class="t-open" src="assets/icons/tri-open.svg" alt=""><img class="t-closed" src="assets/icons/tri-closed.svg" alt=""></span><i></i></span></button>

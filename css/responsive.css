@@ -44,6 +44,9 @@
   .stage{margin:40px auto 0;width:min(392px,100%);height:auto;aspect-ratio:392/552}
   .card{left:4%;top:2.9%;width:92%;height:94.2%}
   .pager{margin:20px auto 0;width:min(360px,100%)}
+  .pencil-sec .p-left h2{white-space:normal}
+  .p-left{align-items:flex-start}
+  .theme-water .p-left h2{font-size:64px}
   .p-right{width:auto;margin-top:40px}
   .bag-tab{display:none}
   .ctas{flex-wrap:wrap}
@@ -62,12 +65,9 @@
   .energy .sticker{width:44px;height:44px;border-radius:12px}
 
   .sec-head{flex-wrap:wrap}
-  .cards{grid-template-columns:repeat(2,1fr);gap:28px 16px}
-  .tile{height:auto;aspect-ratio:302/340}
-  .tile .prod{top:6%;height:88%;width:auto;max-width:70%;left:50%;margin-left:0;transform:translateX(-50%)}
-  .tile .prod.float{animation-name:floatYc}
-  .tile .splash-stamp{width:100px;height:102px;left:-18px;top:-14px}
-  .tile .splash-stamp span{font-size:10px}
+  .hype{padding:64px var(--gx)}
+  .h-cards{grid-template-columns:repeat(2,1fr);gap:32px 16px}
+  .h-img .splash-stamp{left:-18px;top:-14px;scale:.8;transform-origin:0 0}
 
   .tri-row{flex-wrap:wrap;gap:40px 24px}
   .cat{width:calc(50% - 12px)}

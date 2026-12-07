@@ -8,6 +8,26 @@
   setK();
   addEventListener('resize', setK);
 
+  /* ---- headings: split into words so they can rise in one by one ---- */
+  document.querySelectorAll('[data-split]').forEach(h => {
+    let i = 0;
+    const walk = node => [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+          const w = document.createElement('span'); w.className = 'w';
+          const s = document.createElement('span'); s.textContent = part; s.style.setProperty('--i', i++);
+          w.appendChild(s); frag.appendChild(w);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1 && n.tagName !== 'BR') walk(n);
+    });
+    h.setAttribute('aria-label', h.textContent.trim());
+    walk(h);
+  });
+
   /* ---- scroll reveals ---- */
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
@@ -34,10 +54,22 @@
   /* ---- add to bag (demo counter; real checkout bridges to Shopify) ---- */
   const bagCount = document.querySelector('[data-bag-count]');
   const bag = document.querySelector('.bag');
+  const bump = () => {
+    bagCount.textContent = +bagCount.textContent + 1;
+    bag.animate([{transform: 'scale(1)'}, {transform: 'scale(1.18) rotate(-4deg)'}, {transform: 'scale(1)'}], {duration: 420, easing: 'cubic-bezier(.22,1,.36,1)'});
+  };
   document.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', e => {
     e.preventDefault();
-    bagCount.textContent = +bagCount.textContent + 1;
-    bag.animate([{transform: 'scale(1)'}, {transform: 'scale(1.12)'}, {transform: 'scale(1)'}], {duration: 380, easing: 'cubic-bezier(.22,1,.36,1)'});
+    if (reduce) return bump();
+    const a = b.getBoundingClientRect(), z = bag.getBoundingClientRect();
+    const x0 = a.left + a.width / 2, y0 = a.top + a.height / 2, x1 = z.left + z.width / 2, y1 = z.top + z.height / 2;
+    const mx = (x0 + x1) / 2, my = Math.min(y0, y1) - 120;
+    const d = document.createElement('i'); d.className = 'bag-fly'; document.body.appendChild(d);
+    d.animate([
+      {transform: `translate(${x0}px,${y0}px) scale(.6) rotate(0)`},
+      {transform: `translate(${mx}px,${my}px) scale(1.3) rotate(200deg)`, offset: .45},
+      {transform: `translate(${x1}px,${y1}px) scale(.5) rotate(360deg)`}
+    ], {duration: 750, easing: 'cubic-bezier(.45,0,.25,1)'}).finished.then(() => { d.remove(); bump(); });
   }));
 
   /* ---- FAQ accordion (one open at a time) ---- */
@@ -56,6 +88,105 @@
     msg.textContent = 'You’re in the class! Watch your inbox for gloss news.';
     form.reset();
   });
+
+  /* ---- scroll progress bar ---- */
+  const bar = document.querySelector('.progress');
+  /* ---- parallax on decorative splashes + stickers (uses `translate`, so it stacks on their wiggle) ---- */
+  const par = reduce ? [] : [
+    ['.hero .splash', -.12], ['.gift .splash-stamp', -.18], ['.review .splash-stamp', -.15], ['.founder .splash-stamp', -.2],
+    ['.j-splash', -.16], ['.j-heart', .12], ['.j-gift', .2], ['.bag-tab', -.08]
+  ].flatMap(([s, k]) => [...document.querySelectorAll(s)].map(el => ({el, k})));
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      const max = root.scrollHeight - innerHeight;
+      bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+      const vc = innerHeight / 2;
+      par.forEach(({el, k}) => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > innerHeight + 200) return;
+        el.style.translate = `0 ${((r.top + r.height / 2 - vc) * k).toFixed(1)}px`;
+      });
+    });
+  };
+  addEventListener('scroll', onScroll, {passive: true}); onScroll();
+
+  /* ---- footer pile drops in ---- */
+  const pile = document.querySelector('.pile');
+  if (pile) {
+    [...pile.children].forEach((c, i) => c.style.setProperty('--i', i));
+    new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { pile.classList.add('in'); o.disconnect(); } }), {threshold: .15}).observe(pile);
+  }
+
+  /* ---- Worth the hype: arrows rotate the line-up (FLIP animation) ---- */
+  const track = document.querySelector('[data-rail-track]');
+  document.querySelectorAll('[data-rail]').forEach(btn => btn.addEventListener('click', () => {
+    if (!track || track.dataset.busy) return;
+    const dir = +btn.dataset.rail, cards = [...track.children];
+    const first = new Map(cards.map(c => [c, c.getBoundingClientRect()]));
+    const moved = dir > 0 ? cards[0] : cards[cards.length - 1];
+    dir > 0 ? track.appendChild(moved) : track.prepend(moved);
+    if (reduce) return;
+    track.dataset.busy = 1;
+    const anims = [...track.children].map((c, i) => {
+      if (c === moved) return c.animate([{opacity: 0, transform: `translateY(30px) scale(.9) rotate(${dir * 6}deg)`}, {opacity: 1, transform: 'none'}],
+        {duration: 600, delay: 120, easing: 'cubic-bezier(.22,1.2,.36,1)', fill: 'backwards'});
+      const a = first.get(c), b = c.getBoundingClientRect();
+      return c.animate([{transform: `translate(${a.left - b.left}px,${a.top - b.top}px)`}, {transform: 'none'}],
+        {duration: 520, delay: i * 30, easing: 'cubic-bezier(.22,1,.36,1)'});
+    });
+    Promise.all(anims.map(a => a.finished)).then(() => delete track.dataset.busy);
+  }));
+
+  /* ---- The Pencil: flavour slider (slide 1 Strawberry, slide 2 Watermelon Shimmer) ---- */
+  const sec = document.getElementById('the-pencil');
+  const S = k => sec.querySelector(`[data-s="${k}"]`);
+  const KEYS = ['kicker', 'name', 'sub', 'count', 'pname', 'rkicker', 'body', 'flavour', 'finish', 'btn'];
+  const SLIDES = [
+    Object.fromEntries(KEYS.map(k => [k, S(k).textContent])),
+    {kicker: 'New this season', name: 'Watermelon', sub: 'Shimmer · lip gloss pencil', count: '2 / 4', pname: 'Watermelon',
+     rkicker: 'Sweet, juicy, a little sparkly',
+     body: 'Same pencil, new flavour: a juicy watermelon lip gloss with a soft shimmer. Made with over 70% organic ingredients, coconut and castor oils, a touch of vitamin E and a hint of stevia. Swipe it on in class, then tuck it in the Charm.',
+     flavour: 'Watermelon', finish: 'Soft shimmer', btn: 'Add to bag — $10.99'}
+  ];
+  const cardEl = document.getElementById('card');
+  const flyerEl = document.getElementById('flyer');
+  const pens = [...cardEl.querySelectorAll('.card-pencil')];
+  let slide = 0, busy = false;
+  const pose = 'rotate(20deg)';
+  function go(dir) {
+    if (busy) return; busy = true;
+    const from = slide, to = (slide + dir + SLIDES.length) % SLIDES.length;
+    const T = reduce ? 0 : 1;
+    sec.style.setProperty('--dir', dir);
+    sec.classList.add('swapping', 'swap-out');
+    if (from === 0) { cardEl.classList.add('show-static'); flyerEl.style.opacity = 0; }
+    pens.forEach(p => p.getAnimations().forEach(a => a.cancel()));
+    pens[to].style.opacity = 0;
+    pens[from].animate([{transform: pose, opacity: 1}, {transform: `translate(${-dir * 150}px,-50px) rotate(${20 - dir * 30}deg)`, opacity: 0}],
+      {duration: 360 * T, easing: 'cubic-bezier(.55,0,.75,.3)', fill: 'forwards'});
+    setTimeout(() => {
+      KEYS.forEach(k => { S(k).textContent = SLIDES[to][k]; });
+      sec.classList.toggle('theme-water', to === 1);
+      sec.classList.remove('swap-out');
+      pens[to].style.opacity = '';
+      pens[to].animate([{transform: `translate(${dir * 170}px,70px) rotate(${20 + dir * 40}deg)`, opacity: 0}, {transform: pose, opacity: 1}],
+        {duration: 700 * T, easing: 'cubic-bezier(.22,1.25,.36,1)', fill: 'forwards'}).finished.then(() => {
+        if (T) { cardEl.classList.remove('landed'); void cardEl.offsetWidth; cardEl.classList.add('landed'); }
+        if (to === 0) { cardEl.classList.remove('show-static'); pens[0].getAnimations().forEach(a => a.cancel()); flyerEl.style.opacity = ''; }
+        busy = false;
+        setTimeout(() => sec.classList.remove('swapping'), 700);
+      });
+    }, 300 * T);
+    slide = to;
+  }
+  sec.querySelectorAll('[data-slide]').forEach(b => b.addEventListener('click', () => go(+b.dataset.slide)));
+  let sx = null;
+  const stageEl = document.getElementById('stage');
+  stageEl.addEventListener('pointerdown', e => { sx = e.clientX; });
+  stageEl.addEventListener('pointerup', e => { if (sx !== null && Math.abs(e.clientX - sx) > 40) go(e.clientX < sx ? 1 : -1); sx = null; });
 
   /* =====================================================================
      Pencil fly: the pencil leaves the girl's hand in the hero photo and
